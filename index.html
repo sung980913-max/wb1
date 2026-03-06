@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MuniGrabby - 메인 화면</title>
+
+  <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.0.min.js"></script>
+
+  <style>
+    /* 기본 레이아웃 */
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* 헤더 */
+    header {
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      background-color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .top-nav {
+      text-align: right;
+      padding: 10px 20px;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .top-nav a {
+      margin: 0 5px;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -1px;
+    }
+
+    .menu-icon,
+    .header-icons {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    /* 공통 섹션 */
+    .section-container {
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+      margin-bottom: 5px;
+      margin-top: 0;
+    }
+
+    .section-title p {
+      color: #888;
+      font-size: 13px;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    /* VIBE 타이포그래피 배너 */
+    .vibe-banner {
+      text-align: center;
+      padding: 80px 20px;
+      margin-bottom: 20px;
+    }
+
+    .vibe-banner h2 {
+      font-family: 'Impact', 'Arial Black', sans-serif;
+      font-size: 55px;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      color: #222;
+      margin-bottom: 40px;
+    }
+
+    .vibe-links {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .vibe-links a {
+      font-size: 15px;
+      color: #222;
+      font-weight: bold;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+
+    .vibe-links a:hover {
+      color: #888;
+    }
+
+    /* 상품 그리드 */
+    .product-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      width: 300px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /* 이미지 및 뱃지 */
+    .image-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      background-color: white;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .image-container:hover img {
+      transform: scale(1.03);
+    }
+
+    /* 📌 뱃지 디자인 다각화 */
+    .badge {
+      position: absolute;
+      z-index: 5;
+      font-size: 12px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-blue {
+      top: 0;
+      left: 0;
+      background: #1a365d;
+      color: white;
+      padding: 10px;
+      border-radius: 0 0 15px 0;
+    }
+
+    .badge-yellow {
+      top: 10px;
+      left: 10px;
+      background: #ffd700;
+      color: #222;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .badge-red {
+      top: 10px;
+      left: 10px;
+      background: #ff4500;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .badge-orange {
+      top: 10px;
+      left: 10px;
+      background: #ff6347;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      transform: rotate(-5deg);
+    }
+
+    /* 호버 버튼 */
+    .hover-buttons {
+      position: absolute;
+      display: none;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .image-container:hover .hover-buttons {
+      display: flex;
+    }
+
+    .hover-buttons button {
+      padding: 8px 18px;
+      border: none;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .hover-buttons button:hover {
+      background: #111;
+      color: white;
+    }
+
+    /* 텍스트 정보 */
+    .product-name {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .price-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #999;
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .discount-price {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* 📌 플로팅 고정 버튼 (우측 하단) */
+    .floating-btns {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .chat-btn {
+      width: 45px;
+      height: 45px;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .top-btn {
+      width: 45px;
+      height: 45px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    /* 위로 향하는 화살표 모양 3개 만들기 (CSS 삼각형) */
+    .arrow-up {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 5px solid #fff;
+    }
+  </style>
+
+  <script>
+    $(function () {
+      // 1. 데이터 불러오기
+      $.ajax({
+        url: "./json/products.json",
+        dataType: "json",
+        success: function (data) {
+          if (data.length > 0) {
+            for (var i = 0; i < data.length; i++) {
+
+              let badgeHTML = '';
+              if (data[i].badge) {
+                // json에 적어둔 badgeClass (색상/모양)를 가져와서 적용
+                badgeHTML = `<div class="badge ${data[i].badgeClass}">${data[i].badge}</div>`;
+              }
+
+              let cardHTML = `
+                <div class="product-card">
+                  <div class="image-container">
+                    ${badgeHTML}
+                    <a href="#"><img src="img/${data[i].url}" alt="${data[i].title}"></a>
+                    <div class="hover-buttons">
+                      <button>WISH</button>
+                      <button>ADD</button>
+                    </div>
+                  </div>
+                  <div class="product-name">${data[i].title}</div>
+                  <div class="price-container">
+                    <span class="original-price">${data[i].originalPrice.toLocaleString()}원</span>
+                    <span class="discount-price">${data[i].price.toLocaleString()}원</span>
+                  </div>
+                </div>
+              `;
+
+              // 2. 상품 인덱스 번호에 따라 영역을 나눠서 꽂아넣기
+              // 0,1,2번 상품은 상단 NEW ARRIVALS에 넣음
+              if (i < 3) {
+                $("#new-arrivals-grid").append(cardHTML);
+              }
+              // 3~8번 상품은 하단 VIBE 그리드에 넣음
+              else {
+                $("#vibe-grid").append(cardHTML);
+              }
+            }
+          }
+        },
+        error: function (request, status, error) {
+          console.log("데이터를 불러오지 못했습니다.", error);
+        }
+      });
+
+      // 📌 3. 맨 위로 가기 (Top) 버튼 부드러운 스크롤 애니메이션
+      $("#top-btn").click(function () {
+        $("html, body").animate({ scrollTop: 0 }, 400); // 400ms 동안 부드럽게 올라감
+        return false;
+      });
+    });
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="top-nav">
+      <a href="#">회원가입</a> | <a href="#">로그인</a> | <a href="#">주문조회</a> | <a href="#">최근본상품</a> | <a href="#">고객센터</a>
+    </div>
+    <div class="main-header">
+      <div class="menu-icon">☰</div>
+      <div class="logo">MuniGrabby™</div>
+      <div class="header-icons">🔍 👤 🛍️</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="vibe-banner">
+      <h2>Create your own vibe.<br>with a unique outfit of MUNIGRABBY.</h2>
+      <div class="vibe-links">
+        <a href="#">About</a>
+        <a href="#">benefit</a>
+      </div>
+    </section>
+
+    <section class="section-container">
+      <div class="section-title">
+        <h2>NEW! ARRIVALS</h2>
+        <p>무니그래비가 선택한 새로운 신상품</p>
+      </div>
+      <div class="product-grid" id="new-arrivals-grid"></div>
+    </section>
+
+    <section class="section-container" style="padding-top: 0;">
+      <div class="product-grid" id="vibe-grid"></div>
+    </section>
+    <div class="more-btn-container">
+      <button class="more-btn">상품 더보기(1/7)</button>
+    </div>
+  </main>
+
+  <div class="floating-btns">
+    <button class="chat-btn">💬</button>
+    <button class="top-btn" id="top-btn">
+      <div class="arrow-up"></div>
+      <div class="arrow-up"></div>
+      <div class="arrow-up"></div>
+    </button>
+  </div>
+
+</body>
+
+</html>
